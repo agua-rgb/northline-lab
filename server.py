@@ -13,6 +13,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
         self.end_headers(); self.wfile.write(data)
+    def do_HEAD(self):
+        self.send_response(200 if self.path == '/' else 404)
+        self.send_header('Content-Length', '0')
+        self.end_headers()
     def do_GET(self):
         u=urlsplit(self.path); q=parse_qs(u.query)
         if u.path=='/':
